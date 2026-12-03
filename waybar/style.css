@@ -1,0 +1,135 @@
+/* =============================================================
+   waybar/style.css —— Vesper 玻璃拟态状态栏
+   设计：低饱和深底 + 冰薄荷强调 + 模块化胶囊 + 悬浮微交互
+   字体：JetBrainsMono Nerd Font / Symbols Nerd Font
+   ============================================================= */
+
+@define-color bg0 rgba(14, 18, 23, 0.55);
+@define-color bg1 rgba(20, 26, 34, 0.85);
+@define-color bg2 rgba(29, 39, 51, 1.00);
+@define-color fg0 #e7edf3;
+@define-color fg1 #8b99a6;
+@define-color mint #79d0c5;
+@define-color violet #a8a6f0;
+@define-color amber #e3b36b;
+@define-color coral #e5877f;
+@define-color moss #8fcb9b;
+@define-color edge rgba(121, 208, 197, 0.12);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font";
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    text-shadow: none;
+}
+
+/* 全栏透明，模块各自成胶囊 */
+window#waybar {
+    background: transparent;
+    color: @fg0;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+/* 工具提示 */
+tooltip {
+    background: @bg2;
+    border: 1px solid @edge;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+}
+
+/* 通用模块：胶囊 + 微交互 */
+#clock,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#battery,
+#tray,
+#window,
+#workspaces {
+    background: @bg1;
+    border: 1px solid @edge;
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 6px 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s ease;
+}
+
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+    background: @bg2;
+    border-color: @mint;
+}
+
+/* 工作区：按钮式胶囊 */
+#workspaces {
+    padding: 4px 5px;
+}
+
+#workspaces button {
+    border-radius: 9px;
+    padding: 0 9px;
+    margin: 0 2px;
+    background: transparent;
+    color: @fg1;
+    min-width: 18px;
+    transition: all 0.3s ease;
+}
+
+#workspaces button:hover {
+    background: @bg2;
+    color: @fg0;
+}
+
+#workspaces button.empty {
+    color: rgba(139, 153, 166, 0.35);
+}
+
+#workspaces button.active {
+    background: @mint;
+    color: #0e1217;
+}
+
+#workspaces button.urgent {
+    background: @coral;
+    color: #0e1217;
+}
+
+/* 各模块文字配色 */
+#clock { color: @mint; }
+#window { color: @fg0; }
+#network { color: @violet; }
+#pulseaudio { color: @amber; }
+#cpu { color: @moss; }
+#memory { color: @violet; }
+#battery { color: @moss; }
+#tray { background: transparent; border: none; box-shadow: none; }
+
+/* 电池状态 */
+#battery.charging,
+#battery.plugged {
+    color: @mint;
+}
+
+#battery.critical:not(.charging) {
+    color: @coral;
+    animation: blink 0.6s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { opacity: 0.35; }
+}
